@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Mágico Mundo de Rapunzel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
+
+        :root {
+            --primary-color: #ff9bb3;
+            --secondary-color: #a8e6cf;
+            --accent-color: #ffd3b6;
+        }
+
+        body {
+            font-family: 'Patrick Hand', cursive !important;
+            background-color: #fff5f7;
+            transition: all 0.3s ease;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #dcedc1 0%, #ffd3b6 100%);
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-mask {
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 70%, rgba(0, 0, 0, 0));
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 70%, rgba(0, 0, 0, 0));
+        }
+
+        /* Estilos para el modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+
+        .modal-content {
+            position: relative;
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 800px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Estilos para los controles de accesibilidad */
+        .accessibility-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .accessibility-btn {
+            background-color: #6b46c1;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .accessibility-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Estilos para modo oscuro */
+        .dark-mode {
+            background-color: #1a202c !important;
+            color: #e2e8f0 !important;
+        }
+
+        .dark-mode .gradient-bg {
+            background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%) !important;
+        }
+
+        .dark-mode .text-purple-800,
+        .dark-mode .text-gray-700,
+        .dark-mode .text-gray-800,
+        .dark-mode .text-purple-900,
+        .dark-mode .text-black-800 {
+            color: #e2e8f0 !important;
+        }
+
+        .dark-mode .bg-white {
+            background-color: #2d3748 !important;
+            color: #e2e8f0 !important;
+        }
+
+        .dark-mode .text-gray-600 {
+            color: #cbd5e0 !important;
+        }
+
+        .dark-mode .bg-gray-800 {
+            background-color: #1a202c !important;
+        }
+
+        .dark-mode .bg-gradient-to-r {
+            background: linear-gradient(to right, #2d3748, #4a5568) !important;
+        }
+
+        .dark-mode .bg-purple-100 {
+            background-color: #2d3748 !important;
+        }
+
+        .dark-mode .bg-pink-100 {
+            background-color: #4a5568 !important;
+        }
+
+        /* Estilos para alto contraste */
+        .high-contrast {
+            background-color: #000 !important;
+            color: #fff !important;
+        }
+
+        .high-contrast .gradient-bg {
+            background: #000 !important;
+        }
+
+        .high-contrast .text-purple-800,
+        .high-contrast .text-gray-700,
+        .high-contrast .text-gray-800,
+        .high-contrast .text-gray-600 {
+            color: #fff !important;
+        }
+
+        .high-contrast .bg-white {
+            background-color: #000 !important;
+            color: #fff !important;
+            border: 2px solid #fff !important;
+        }
+
+        .high-contrast .bg-gray-800 {
+            background-color: #000 !important;
+            border-top: 2px solid #fff !important;
+        }
+
+        .high-contrast .border-gray-300 {
+            border-color: #fff !important;
+        }
+
+        .high-contrast .shadow-md,
+        .high-contrast .shadow-xl {
+            box-shadow: 0 0 0 2px #fff !important;
+        }
+
+        /* Tamaños de fuente */
+        .font-small {
+            font-size: 0.875rem !important;
+        }
+
+        .font-medium {
+            font-size: 1rem !important;
+        }
+
+        .font-large {
+            font-size: 1.125rem !important;
+        }
+
+        .font-xlarge {
+            font-size: 1.25rem !important;
+        }
+
+        /* Contenedor principal */
+        .carousel {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: auto;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Contenedor que se mueve */
+        .carousel-container {
+            display: flex;
+            width: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        /* Cada slide ocupa el 100% */
+        .carousel-slide {
+            flex: 0 0 100%;
+        }
+
+        /* Imagen dentro del slide */
+        .carousel-slide img {
+            width: 100%;
+            height: 400px;
+            /* ajusta según tu diseño */
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Botones de navegación */
+        .carousel-prev,
+        .carousel-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 50%;
+            font-size: 20px;
+        }
+
+        .carousel-prev {
+            left: 10px;
+        }
+
+        .carousel-next {
+            right: 10px;
+        }
+
+        .carousel-prev:hover,
+        .carousel-next:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        /* Indicadores */
+        .carousel-indicators {
+            position: absolute;
+            bottom: 10px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .carousel-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            margin: 0 4px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .carousel-indicator.active {
+            background: white;
+            opacity: 1;
+        }
+
+        /* Estilos para el modal de información */
+        .info-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+
+        .info-modal-content {
+            position: relative;
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 600px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .dark-mode .info-modal-content {
+            background-color: #2d3748;
+            color: #e2e8f0;
+        }
+
+        .high-contrast .info-modal-content {
+            background-color: #000;
+            color: #fff;
+            border: 2px solid #fff;
+        }
+
+        #chatbot-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background-color: #9b59b6;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            z-index: 2000;
+        }
+
+        /* Ventana del chatbot */
+        #chatbot-box {
+            display: none;
+            position: fixed;
+            bottom: 90px;
+            left: 20px;
+            width: 300px;
+            height: 400px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            z-index: 2000;
+        }
+
+        #chat-header {
+            background: #9b59b6;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        #chat-body {
+            flex: 1;
+            padding: 10px;
+            overflow-y: auto;
+            font-size: 14px;
+        }
+
+        .message {
+            margin: 5px 0;
+            padding: 8px;
+            border-radius: 8px;
+            max-width: 80%;
+            clear: both;
+        }
+
+        .user {
+            background: #dcdcdc;
+            align-self: flex-end;
+            float: right;
+        }
+
+        .bot {
+            background: #e1bee7;
+            float: left;
+        }
+
+        #chat-input {
+            display: flex;
+            border-top: 1px solid #ccc;
+        }
+
+        #chat-input input {
+            flex: 1;
+            border: none;
+            padding: 10px;
+            font-size: 14px;
+        }
+
+        #chat-input button {
+            background: #9b59b6;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+</head>
+
+<body class="gradient-bg font-sans font-medium">
+
+    <!-- Botón flotante -->
+    <button id="chatbot-btn">💬</button>
+
+    <!-- Ventana del ChatBot -->
+    <div id="chatbot-box">
+        <div id="chat-header">Rapunzel Bot</div>
+        <div id="chat-body"></div>
+        <div id="chat-input">
+            <input type="text" id="user-input" placeholder="Escribe tu mensaje...">
+            <button id="send-btn">➤</button>
+        </div>
+    </div>
+
+    <!-- Controles de accesibilidad -->
+    <div class="accessibility-controls">
+        <button id="increaseFont" class="accessibility-btn" title="Aumentar tamaño de letra">A+</button>
+        <button id="decreaseFont" class="accessibility-btn" title="Disminuir tamaño de letra">A-</button>
+        <button id="darkMode" class="accessibility-btn" title="Modo oscuro">🌙</button>
+        <button id="highContrast" class="accessibility-btn" title="Alto contraste">◑</button>
+        <button id="resetStyles" class="accessibility-btn" title="Restablecer estilos">↻</button>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="fixed w-full bg-white bg-opacity-90 shadow-md z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/232edc91-861a-45ae-845a-2b8536dae685.png"
+                        alt="Logo del cabello dorado de Rapunzel" class="h-12 w-12 mr-2">
+                    <span class="text-purple-900 font-bold text-xl ml-2 font-[Patrick Hand]">Reino de Rapunzel</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="flex space-x-8">
+                        <a href="#inicio" class="text-purple-900 hover:text-pink-600 font-medium">Inicio</a>
+                        <a href="#personajes" class="text-purple-900 hover:text-pink-600 font-medium">Personajes</a>
+                        <a href="#datos-curiosos" class="text-purple-900 hover:text-pink-600 font-medium">Datos
+                            Curiosos</a>
+                        <a href="#contacto" class="text-purple-900 hover:text-pink-600 font-medium">Contacto</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="inicio" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="image-mask absolute inset-0">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/76a37ca1-6ed6-4d42-87f3-38063a58fbaa.png"
+                alt="La torre de Rapunzel en un bosque mágico con flores y luces" class="w-full h-full object-cover" />
+        </div>
+        <div class="relative z-10 text-center px-4 pt-24">
+            <h1 class="text-6xl md:text-8xl font-bold text-white mb-8">Rapunzel</h1>
+            <p class="text-2xl md:text-3xl text-black-800 font-semibold max-w-2xl mx-auto text-shadow-lg">¡Descubre el
+                mundo mágico de la princesa con el cabello más largo del reino!</p>
+        </div>
+    </header>
+
+    <!-- Intro Section -->
+    <section class="py-20 px-6 max-w-6xl mx-auto">
+        <div class="md:flex items-center gap-12">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <div class="relative">
+                    <img src="https://i.pinimg.com/736x/26/3b/59/263b599bae7da5f91262f9a68c1ddc13.jpg" alt="Rapunzel"
+                        class="rounded-lg shadow-xl w-full" />
+                    <div class="absolute -bottom-4 -right-4 bg-yellow-200 p-2 rounded-lg shadow-md">
+                        <span class="text-purple-800 font-bold">¡Hola, soy Rapunzel!</span>
+                    </div>
+                </div>
+            </div>
+            <div class="md:w-1/2">
+                <h2 class="text-4xl font-bold text-purple-800 mb-8">La Historia de Rapunzel</h2>
+                <p class="text-gray-700 mb-4">Rapunzel es una princesa valiente con mágico cabello dorado de 70 pies de
+                    largo que tiene el poder de sanar. Fue secuestrada cuando era bebé por la malvada Madre Gothel,
+                    quien la encerró en una torre alta en medio del bosque.</p>
+                <p class="text-gray-700 mb-6">Su vida cambió cuando conoció al valiente ladrón Flynn Rider, quien la
+                    ayudó a escapar y descubrir su verdadera identidad como la princesa perdida del reino de Corona.</p>
+                <div class="flex space-x-4 mb-6">
+                    <button onclick="openModal()"
+                        class="bg-purple-500 hover:bg-purple-600 text-white px-6 py-3 rounded-full transition duration-300 text-center inline-block">
+                        Ver Video
+                    </button>
+                    <button onclick="openInfoModal('rapunzel')"
+                        class="bg-yellow-400 hover:bg-yellow-500 text-purple-900 px-6 py-3 rounded-full transition duration-300">
+                        Saber más de mí
+                    </button>
+                </div>
+                <p class="text-purple-800 font-semibold mb-2">Escucha mi canción!!</p>
+                <iframe src="https://archive.org/embed/y2mate--flor-que-da-fulgor-con-letra-enredados_202508"
+                    width="100%" height="60" frameborder="0" class="rounded-md shadow-md"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal para el video -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/9MnrIfKfcto"
+                    title="Los mejores Momentos de Rapunzel y Flynn | Disney Princesa" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para información -->
+    <div id="infoModal" class="info-modal">
+        <div class="info-modal-content">
+            <span class="close" onclick="closeInfoModal()">&times;</span>
+            <h2 id="infoModalTitle" class="text-3xl font-bold mb-4"></h2>
+            <div id="infoModalContent" class="text-gray-700"></div>
+        </div>
+    </div>
+
+    <!-- Personajes -->
+    <section id="personajes" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-purple-800 mb-12">Personajes Principales</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover transition duration-300">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://i.pinimg.com/736x/84/48/22/844822ff6019b2cc61f3c1d3b859172b.jpg"
+                            alt="Flynn Rider" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Flynn Rider</h3>
+                        <p class="text-gray-600">Eugene Fitzherbert (más conocido como Flynn Rider) es el protagonista
+                            de la película animada de Disney de 2010, Enredados. Flynn, un pícaro audaz conocido por su
+                            encanto e ingenio, se hizo famoso como ladrón.</p>
+                        <button onclick="openInfoModal('flynn')"
+                            class="mt-4 bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-full transition duration-300">
+                            Saber más
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover transition duration-300">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://i.pinimg.com/736x/0d/68/29/0d6829cd39bb9a015757bb20cb2b06ea.jpg"
+                            alt="Madre Gothel" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Madre Gothel</h3>
+                        <p class="text-gray-600">Madre Gothel es la antagonista principal de la película animada de
+                            Disney de 2010, Enredados. Es una mujer vanidosa y egoísta que conservó su juventud durante
+                            siglos gracias a las propiedades de una flor mágica dorada.</p>
+                        <button onclick="openInfoModal('gothel')"
+                            class="mt-4 bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-full transition duration-300">
+                            Saber más
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover transition duration-300">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://i.pinimg.com/736x/1b/0b/a0/1b0ba0c4e0b55a9f8ec340d0a19a7e92.jpg" alt="Pascal"
+                            class="w-full h-full object-cover" />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Pascal</h3>
+                        <p class="text-gray-600">Es el camaleón amigo de Rapunzel. Aunque no habla, es un personaje
+                            clave en su vida, acompañándola en sus aventuras y ayudándola a tomar decisiones.</p>
+                        <button onclick="openInfoModal('pascal')"
+                            class="mt-4 bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-full transition duration-300">
+                            Saber más
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carrusel de imágenes -->
+    <section class="py-16 bg-gradient-to-r from-purple-100 to-pink-100">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-purple-800 mb-12">Galería</h2>
+            <div class="relative overflow-hidden rounded-xl shadow-2xl">
+                <div class="carousel-container flex transition-transform duration-500 ease-in-out w-full">
+                    <div class="carousel-slide min-w-full flex-shrink-0">
+                        <img src="https://files.merca20.com/uploads/2025/03/Enredados-live-action-estos-podrian-ser-los-protagonistas-de-la-nueva-pelicula-de-Disney-.jpg"
+                            alt="Rapunzel y Flynn Rider" class="w-full h-96 object-cover relative z-10">
+                    </div>
+                    <div class="carousel-slide min-w-full flex-shrink-0">
+                        <img src="https://www.pequeocio.com/wp-content/uploads/2011/01/Enredados-Disney.jpg"
+                            alt="Rapunzel en el bosque" class="w-full h-96 object-cover relative z-10">
+                    </div>
+                    <div class="carousel-slide min-w-full flex-shrink-0">
+                        <img src="https://es.web.img3.acsta.net/medias/nmedia/18/78/47/32/19479396.jpg"
+                            alt="Póster de Enredados" class="w-full h-96 object-cover relative z-10">
+                    </div>
+                    <div class="carousel-slide min-w-full flex-shrink-0">
+                        <img src="https://i.pinimg.com/236x/f2/f5/5c/f2f55cb8b1f47eaae5f33839f6051ce4.jpg"
+                            alt="Rapunzel pintando" class="w-full h-96 object-cover relative z-10">
+                    </div>
+                    <div class="carousel-slide min-w-full flex-shrink-0">
+                        <img src="https://editorialtelevisa.brightspotcdn.com/dims4/default/437331a/2147483647/strip/true/crop/1067x601+0+0/resize/1000x563!/quality/90/?url=https%3A%2F%2Fk2-prod-editorial-televisa.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fa7%2Fc8%2F0f27d3d54743b4cd9809766982e9%2Fenredados-tendra-una-adaptacion-live-action.jpg"
+                            alt="Adaptación live action" class="w-full h-96 object-cover relative z-10">
+                    </div>
+                </div>
+            </div>
+            <button
+                class="carousel-prev absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-70 rounded-full p-2 shadow-md hover:bg-opacity-100 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-800" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
+            <button
+                class="carousel-next absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-70 rounded-full p-2 shadow-md hover:bg-opacity-100 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-800" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+
+            <div class="absolute bottom-4 left-0 right-0 flex justify-center gap-2">
+                <button
+                    class="carousel-indicator w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-100 transition"></button>
+                <button
+                    class="carousel-indicator w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-100 transition"></button>
+                <button
+                    class="carousel-indicator w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-100 transition"></button>
+                <button
+                    class="carousel-indicator w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-100 transition"></button>
+                <button
+                    class="carousel-indicator w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-100 transition"></button>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- Fun Facts -->
+    <section id="datos-curiosos" class="py-20 gradient-bg">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12">
+                <h2 class="text-4xl font-bold text-center text-purple-800 mb-10">Datos Curiosos de Rapunzel</h2>
+
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-pink-100 rounded-full p-3 mt-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-pink-600" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-1">Cabello</h3>
+                            <p class="text-gray-600">Para animar el movimiento del cabello de Rapunzel en la película,
+                                se utilizó un software especial porque nunca antes se había animado tanto cabello en una
+                                película.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="bg-blue-100 rounded-full p-3 mt-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-1">Historia</h3>
+                            <p class="text-gray-600">La historia de Rapunzel tiene raíces en un poema épico persa
+                                llamado "Shāhnāmé", donde una mujer ofrece su cabello para que un hombre pueda subir a
+                                su torre.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="bg-green-100 rounded-full p-3 mt-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-600" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-1">Original</h3>
+                            <p class="text-gray-600">En la versión original, Rapunzel no es rescatada por un príncipe,
+                                sino que queda embarazada del príncipe, es abandonada por su madrastra y da a luz a
+                                gemelos, para luego ser encontrada por el príncipe años después.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contacto" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-purple-800 mb-6">¿Quieres unirte al Reino de Rapunzel?</h2>
+                <p class="text-xl text-gray-700 max-w-2xl mx-auto">Deja tus datos y te enviaremos actividades, juegos y
+                    noticias sobre Rapunzel y sus amigos.</p>
+            </div>
+
+            <form class="max-w-lg mx-auto">
+                <div class="mb-6">
+                    <label for="name" class="block text-gray-700 mb-2">Nombre completo</label>
+                    <input type="text" id="name"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500">
+                </div>
+
+                <div class="mb-6">
+                    <label for="email" class="block text-gray-700 mb-2">Correo electrónico</label>
+                    <input type="email" id="email"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500">
+                </div>
+
+                <div class="mb-6">
+                    <label for="interest" class="block text-gray-700 mb-2">Interés particular</label>
+                    <select id="interest"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500">
+                        <option value="">Selecciona una opción</option>
+                        <option value="juegos">Juegos y actividades</option>
+                        <option value="noticias">Noticias de Rapunzel</option>
+                        <option value="cumple">Invitación a fiesta real</option>
+                    </select>
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-pink-600 hover:bg-pink-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-300">
+                    Enviar solicitud
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">El Reino de Rapunzel</h3>
+                    <p class="text-gray-400">Deja caer tu cabello!!</p>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Enlaces rápidos</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#inicio" class="text-gray-400 hover:text-white transition">Inicio</a></li>
+                        <li><a href="#personajes" class="text-gray-400 hover:text-white transition">Personajes</a></li>
+                        <li><a href="#datos-curiosos" class="text-gray-400 hover:text-white transition">Datos
+                                Curiosos</a></li>
+                        <li><a href="#contacto" class="text-gray-400 hover:text-white transition">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Visita nuestros jardines</h3>
+                    <p class="text-gray-400 mb-2">Carrera 45 No. 48-31</p>
+                    <p class="text-gray-400">Barranquilla, Colombia</p>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2025 Rapunzel. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Form submission handling
+        const form = document.querySelector('form');
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Gracias por tu interés. Te enviaremos información sobre Rapunzel próximamente.');
+            form.reset();
+        });
+
+        // Funciones para el modal de video
+        function openModal() {
+            document.getElementById('videoModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('videoModal').style.display = 'none';
+        }
+
+        // Funciones para el modal de información
+        function openInfoModal(character) {
+            const modal = document.getElementById('infoModal');
+            const title = document.getElementById('infoModalTitle');
+            const content = document.getElementById('infoModalContent');
+
+            // Configurar contenido según el personaje
+            switch (character) {
+                case 'rapunzel':
+                    title.textContent = 'Más sobre Rapunzel';
+                    content.innerHTML = `
+                <p class="mb-4">Rapunzel es la protagonista de la película Enredados (Tangled) de Disney, estrenada en 2010.</p>
+                <p class="mb-4"><strong>Datos importantes:</strong></p>
+                <ul class="list-disc pl-5 mb-4">
+                    <li>Su cabello mágico mide aproximadamente 21 metros (70 pies) de largo</li>
+                    <li>Fue secuestrada al nacer por Madre Gothel para aprovechar los poderes curativos de su cabello</li>
+                    <li>Pasa 18 años encerrada en una torre antes de escapar con Flynn Rider</li>
+                    <li>Es la décima princesa oficial de Disney</li>
+                    <li>Su voz en la versión original es de Mandy Moore</li>
+                </ul>
+                <p>Rapunzel es conocida por su personalidad curiosa, valiente y artística, así como por su icónico cabello dorado.</p>
+            `;
+                    break;
+                case 'flynn':
+                    title.textContent = 'Más sobre Flynn Rider';
+                    content.innerHTML = `
+                <p class="mb-4">Flynn Rider, cuyo nombre real es Eugene Fitzherbert, es el coprotagonista de Enredados.</p>
+                <p class="mb-4"><strong>Datos importantes:</strong></p>
+                <ul class="list-disc pl-5 mb-4">
+                    <li>Es un ladrón buscado en todo el reino por robar la corona perdida</li>
+                    <li>Se convierte en el interés romántico de Rapunzel</li>
+                    <li>Su voz en la versión original es de Zachary Levi</li>
+                    <li>Es conocido por su encanto, sarcasmo y habilidades de ladrón</li>
+                    <li>Su película favorita de niño era "Los patitos patibulos"</li>
+                </ul>
+                <p>A lo largo de la historia, Flynn pasa de ser un ladrón egoísta a un héroe que se sacrifica por Rapunzel.</p>
+            `;
+                    break;
+                case 'gothel':
+                    title.textContent = 'Más sobre Madre Gothel';
+                    content.innerHTML = `
+                <p class="mb-4">Madre Gothel es la antagonista principal de Enredados.</p>
+                <p class="mb-4"><strong>Datos importantes:</strong></p>
+                <ul class="list-disc pl-5 mb-4">
+                    <li>Es una mujer egoísta y manipuladora que mantiene su juventud gracias al cabello mágico de Rapunzel</li>
+                    <li>Secuestró a Rapunzel cuando era bebé para aprovechar los poderes de su cabello</li>
+                    <li>Su voz en la versión original es de Donna Murphy</li>
+                    <li>Es experta en manipulación emocional, manteniendo a Rapunzel bajo control con críticas sutiles</li>
+                    <li>Su canción "Mother Knows Best" es una de las más memorables de la película</li>
+                </ul>
+                <p>Gothel representa el arquetipo de la madre tóxica y manipuladora en la narrativa.</p>
+            `;
+                    break;
+                case 'pascal':
+                    title.textContent = 'Más sobre Pascal';
+                    content.innerHTML = `
+                <p class="mb-4">Pascal es el mejor amigo de Rapunzel en Enredados.</p>
+                <p class="mb-4"><strong>Datos importantes:</strong></p>
+                <ul class="list-disc pl-5 mb-4">
+                    <li>Es un camaleón que vive con Rapunzel en la torre</li>
+                    <li>Aunque no habla, expresa mucho con sus acciones y cambios de color</li>
+                    <li>Es muy protector con Rapunzel y no confía inicialmente en Flynn</li>
+                    <li>Su diseño se basó en un camaleón velado</li>
+                    <li>Es uno de los compañeros animales más expresivos de las películas de Disney</li>
+                </ul>
+                <p>Pascal proporciona comicidad y apoyo emocional a Rapunzel durante toda la historia.</p>
+            `;
+                    break;
+            }
+
+            modal.style.display = 'block';
+        }
+
+        function closeInfoModal() {
+            document.getElementById('infoModal').style.display = 'none';
+        }
+
+        // Cerrar modales si se hace clic fuera del contenido
+        window.onclick = function (event) {
+            const infoModal = document.getElementById('infoModal');
+            if (event.target == infoModal) {
+                infoModal.style.display = 'none';
+            }
+
+            const videoModal = document.getElementById('videoModal');
+            if (event.target == videoModal) {
+                videoModal.style.display = 'none';
+            }
+        }
+
+        // Carrusel de imágenes
+        document.addEventListener('DOMContentLoaded', function () {
+            const container = document.querySelector('.carousel-container');
+            const slides = document.querySelectorAll('.carousel-slide');
+            const prevBtn = document.querySelector('.carousel-prev');
+            const nextBtn = document.querySelector('.carousel-next');
+            const indicators = document.querySelectorAll('.carousel-indicator');
+
+            let currentIndex = 0;
+            const totalSlides = slides.length;
+
+            function updateCarousel() {
+                container.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+                // Actualizar indicadores
+                indicators.forEach((indicator, index) => {
+                    if (index === currentIndex) {
+                        indicator.classList.add('active');
+                        indicator.style.opacity = '1';
+                    } else {
+                        indicator.classList.remove('active');
+                        indicator.style.opacity = '0.5';
+                    }
+                });
+            }
+
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % totalSlides;
+                updateCarousel();
+            }
+
+            function prevSlide() {
+                currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+                updateCarousel();
+            }
+
+            // Configurar autoplay
+            let autoplay = setInterval(nextSlide, 5000);
+
+            // Event listeners
+            nextBtn.addEventListener('click', () => {
+                clearInterval(autoplay);
+                nextSlide();
+                autoplay = setInterval(nextSlide, 5000);
+            });
+
+            prevBtn.addEventListener('click', () => {
+                clearInterval(autoplay);
+                prevSlide();
+                autoplay = setInterval(nextSlide, 5000);
+            });
+
+            // Indicadores
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => {
+                    clearInterval(autoplay);
+                    currentIndex = index;
+                    updateCarousel();
+                    autoplay = setInterval(nextSlide, 5000);
+                });
+            });
+
+            // Inicializar
+            updateCarousel();
+        });
+
+        // Funciones para accesibilidad
+        document.getElementById('increaseFont').addEventListener('click', function () {
+            const body = document.body;
+            if (body.classList.contains('font-small')) {
+                body.classList.remove('font-small');
+                body.classList.add('font-medium');
+            } else if (body.classList.contains('font-medium')) {
+                body.classList.remove('font-medium');
+                body.classList.add('font-large');
+            } else if (body.classList.contains('font-large')) {
+                body.classList.remove('font-large');
+                body.classList.add('font-xlarge');
+            } else if (!body.classList.contains('font-small') &&
+                !body.classList.contains('font-medium') &&
+                !body.classList.contains('font-large') &&
+                !body.classList.contains('font-xlarge')) {
+                body.classList.add('font-large');
+            }
+        });
+
+        document.getElementById('decreaseFont').addEventListener('click', function () {
+            const body = document.body;
+            if (body.classList.contains('font-xlarge')) {
+                body.classList.remove('font-xlarge');
+                body.classList.add('font-large');
+            } else if (body.classList.contains('font-large')) {
+                body.classList.remove('font-large');
+                body.classList.add('font-medium');
+            } else if (body.classList.contains('font-medium')) {
+                body.classList.remove('font-medium');
+                body.classList.add('font-small');
+            } else if (!body.classList.contains('font-small') &&
+                !body.classList.contains('font-medium') &&
+                !body.classList.contains('font-large') &&
+                !body.classList.contains('font-xlarge')) {
+                body.classList.add('font-small');
+            }
+        });
+
+        document.getElementById('darkMode').addEventListener('click', function () {
+            const body = document.body;
+            body.classList.toggle('dark-mode');
+
+            // Guardar preferencia en localStorage
+            if (body.classList.contains('dark-mode')) {
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        });
+
+        document.getElementById('highContrast').addEventListener('click', function () {
+            const body = document.body;
+            body.classList.toggle('high-contrast');
+
+            // Guardar preferencia en localStorage
+            if (body.classList.contains('high-contrast')) {
+                localStorage.setItem('highContrast', 'enabled');
+            } else {
+                localStorage.setItem('highContrast', 'disabled');
+            }
+        });
+
+        document.getElementById('resetStyles').addEventListener('click', function () {
+            const body = document.body;
+            body.className = 'gradient-bg font-sans font-medium';
+
+            // Limpiar localStorage
+            localStorage.removeItem('darkMode');
+            localStorage.removeItem('highContrast');
+        });
+
+        // Cargar preferencias guardadas al cargar la página
+        window.addEventListener('DOMContentLoaded', function () {
+            if (localStorage.getItem('darkMode') === 'enabled') {
+                document.body.classList.add('dark-mode');
+            }
+
+            if (localStorage.getItem('highContrast') === 'enabled') {
+                document.body.classList.add('high-contrast');
+            }
+        });
+
+        const chatbotBtn = document.getElementById("chatbot-btn");
+        const chatbotBox = document.getElementById("chatbot-box");
+        const chatBody = document.getElementById("chat-body");
+        const userInput = document.getElementById("user-input");
+        const sendBtn = document.getElementById("send-btn");
+
+        // Diccionario de respuestas del bot
+        const responses = {
+            "hola": "¡Hola! Soy Rapunzel 🌸",
+            "como estas": "Estoy muy bien, gracias por preguntar 💜",
+            "tu cabello": "Mi cabello es tan largo gracias a la magia de una flor dorada ✨",
+            "porque tu cabello es tan largo": "Porque tiene poderes mágicos heredados de la flor dorada 🌟",
+            "que veias en el cielo todos los dias en tu cumpleaños": "Veía linternas flotando... soñaba con tocarlas un día 🎆",
+            "quien es flynn": "Flynn Rider es mi mejor amigo... y alguien muy especial 💕",
+            "madre gothel": "Ella me tenía encerrada en la torre, pero ya soy libre 🌈",
+            "torre": "Viví en una torre escondida en el bosque durante muchos años 🏰",
+            "pasatiempos": "Me encanta pintar, leer, hacer velas y soñar despierta 🎨📚",
+            "adios": "¡Adiós! Espero verte pronto 🌹",
+            "default": "Lo siento, no entendí tu pregunta. ¿Podrías repetirla? 😊"
+        };
+
+        // Mostrar/ocultar chatbot
+        chatbotBtn.addEventListener("click", () => {
+            chatbotBox.style.display = chatbotBox.style.display === "none" ? "flex" : "none";
+        });
+
+        // Enviar mensaje
+        sendBtn.addEventListener("click", sendMessage);
+        userInput.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") sendMessage();
+        });
+
+        function sendMessage() {
+            let msg = userInput.value.trim().toLowerCase();
+            if (!msg) return;
+
+            addMessage(msg, "user");
+            userInput.value = "";
+
+            let reply = responses[msg] || responses["default"];
+            setTimeout(() => addMessage(reply, "bot"), 500);
+        }
+
+        function addMessage(text, sender) {
+            const div = document.createElement("div");
+            div.classList.add("message", sender);
+            div.textContent = text;
+            chatBody.appendChild(div);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+    </script>
+</body>
+
+</html>
